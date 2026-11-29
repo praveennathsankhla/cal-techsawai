@@ -114,6 +114,13 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={meta.dir} className="h-full">
+      <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsensePublisherId}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <Script id="gtag-init" strategy="afterInteractive">
           {`
