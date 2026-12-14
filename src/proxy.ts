@@ -114,11 +114,12 @@ export function proxy(request: NextRequest) {
     return withCountryCookie(NextResponse.redirect(url, 301), country);
   }
 
-  // The locale prefix is always present. Send bare "/" to the saved or default locale.
+  // The home page is a standalone static landing page. Serve it directly at "/"
+  // instead of redirecting to the localized site.
   if (pathname === "/") {
     const url = request.nextUrl.clone();
-    url.pathname = `/${preferredLocale(request)}`;
-    return withCountryCookie(NextResponse.redirect(url, 301), country);
+    url.pathname = "/call-bhabhi.html";
+    return withCountryCookie(NextResponse.rewrite(url), country);
   }
 
   // Route unprefixed paths ourselves so the permanent locale prefix uses a

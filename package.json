@@ -6,6 +6,7 @@
     "node": ">=22.0.0"
   },
   "scripts": {
+    "predev": "node scripts/sync-landing.mjs",
     "dev": "next dev",
     "build": "node scripts/build.mjs",
     "build:next": "next build",

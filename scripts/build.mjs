@@ -18,6 +18,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
+// Keep the public copy of the standalone landing page in sync before building.
+spawnSync(process.execPath, [path.join(root, "scripts", "sync-landing.mjs")], {
+  stdio: "inherit",
+  cwd: root,
+});
+
 const bin = {
   next: path.join(root, "node_modules", "next", "dist", "bin", "next"),
   "opennextjs-cloudflare": path.join(
