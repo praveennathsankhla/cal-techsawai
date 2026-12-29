@@ -39,7 +39,10 @@ export async function generateMetadata({
     creator: SITE.name,
     publisher: SITE.name,
     formatDetection: { telephone: false, address: false, email: false },
-    icons: { icon: "/favicon.ico" },
+    icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
+    other: {
+      "google-adsense-account": SITE.adsensePublisherId,
+    },
     alternates: alternatesFor(locale),
     openGraph: {
       type: "website",
@@ -83,7 +86,12 @@ export default async function LocaleLayout({
     "@type": "Organization",
     name: SITE.name,
     url: SITE.url,
-    logo: `${SITE.url}/favicon.ico`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE.url}/logo.png`,
+      width: 512,
+      height: 512,
+    },
     email: SITE.email,
     telephone: SITE.phone,
     sameAs: [SITE.telegram],

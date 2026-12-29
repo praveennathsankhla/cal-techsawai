@@ -1,4 +1,4 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowUpRight, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/Logo";
@@ -7,6 +7,7 @@ import { popularTools } from "@/data/tools";
 
 export async function Footer() {
   const t = await getTranslations();
+  const locale = await getLocale();
   const year = new Date(`${SITE.contentUpdated}T00:00:00Z`).getUTCFullYear();
 
   return (
@@ -85,6 +86,20 @@ export async function Footer() {
                   </Link>
                 </li>
               ))}
+              {locale === "en" && (
+                <>
+                  <li>
+                    <Link href="/guides" className="text-slate-400 transition hover:text-brand-300">
+                      Guides
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/authors" className="text-slate-400 transition hover:text-brand-300">
+                      Our Team &amp; Standards
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
 

@@ -19,7 +19,7 @@ export const SITE = {
     country: "India",
   },
   addressText: "Bikaner, 334001, Rajasthan, India",
-  contentUpdated: "2026-11-17",
+  contentUpdated: "2026-12-29",
 } as const;
 
 export const CONTACT_EMAIL = SITE.email;

@@ -114,16 +114,8 @@ export function proxy(request: NextRequest) {
     return withCountryCookie(NextResponse.redirect(url, 301), country);
   }
 
-  // The home page is a standalone static landing page. Serve it directly at "/"
-  // instead of redirecting to the localized site.
-  if (pathname === "/") {
-    const url = request.nextUrl.clone();
-    url.pathname = "/call-bhabhi.html";
-    return withCountryCookie(NextResponse.rewrite(url), country);
-  }
-
-  // Route unprefixed paths ourselves so the permanent locale prefix uses a
-  // 301 instead of next-intl's default 307.
+  // Route unprefixed paths (including "/") ourselves so the permanent locale
+  // prefix uses a 301 instead of next-intl's default 307.
   const firstSegment = pathname.split("/")[1];
   if (!locales.includes(firstSegment as Locale)) {
     const url = request.nextUrl.clone();

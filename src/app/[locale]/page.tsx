@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
+  BookOpen,
   CheckCircle2,
+  Clock3,
   Languages,
   Search,
   ShieldCheck,
@@ -18,6 +20,7 @@ import { ToolCard } from "@/components/ToolCard";
 import { ToolIcon } from "@/components/ToolIcon";
 import { JsonLd } from "@/components/JsonLd";
 import { categoryIds, popularTools, tools, toolsByCategory } from "@/data/tools";
+import { guides } from "@/data/guides";
 import { SITE } from "@/config/site";
 import { alternatesFor, socialImages } from "@/lib/seo";
 
@@ -262,6 +265,62 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
         <ToolDirectory />
       </section>
+
+      {locale === "en" && guides.length > 0 && (
+        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:py-12" aria-labelledby="guides-heading">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700">
+                <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                Reviewed guides
+              </span>
+              <h2 id="guides-heading" className="mt-1 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+                Practical how-to guides
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-500">
+                Worked examples, waste allowances and buying checklists paired with our calculators.
+              </p>
+            </div>
+            <Link
+              href="/guides"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900"
+            >
+              Browse all {guides.length} guides
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {guides.slice(0, 4).map((guide) => (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-brand-300 hover:shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
+                    <span className="rounded-full bg-brand-50 px-2.5 py-0.5 font-semibold capitalize text-brand-800">
+                      {guide.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock3 className="h-3 w-3" aria-hidden="true" />
+                      {guide.readingMinutes} min
+                    </span>
+                  </div>
+                  <h3 className="mt-3 text-base font-bold leading-snug tracking-tight text-slate-900 transition group-hover:text-brand-800">
+                    {guide.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-slate-600">{guide.excerpt}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                  Read guide
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-10" aria-labelledby="why-heading">
         <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xs sm:p-10">

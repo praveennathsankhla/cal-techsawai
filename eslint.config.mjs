@@ -15,6 +15,9 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "cloudflare-env.d.ts",
+    "verse-lock/**",
+    "verse-lock-rn/**",
+    "call-bhabhi/**",
   ]),
 ]);
 

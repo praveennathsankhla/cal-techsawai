@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Menu, X, ChevronRight } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/Logo";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
@@ -19,6 +19,7 @@ const navItems = [
 
 export function Header() {
   const t = useTranslations("nav");
+  const locale = useLocale();
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -37,6 +38,14 @@ export function Header() {
                 {t(item.key)}
               </Link>
             ))}
+            {locale === "en" && (
+              <Link
+                href="/guides"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-brand-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+              >
+                Guides
+              </Link>
+            )}
           </nav>
 
           <div className="ml-auto hidden w-full max-w-sm md:block">
@@ -82,6 +91,16 @@ export function Header() {
               <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
             </Link>
           ))}
+          {locale === "en" && (
+            <Link
+              href="/guides"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center justify-between rounded-lg px-3 py-3 text-sm font-medium text-slate-700 transition hover:bg-brand-50 hover:text-brand-800"
+            >
+              Guides
+              <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </Link>
+          )}
         </nav>
       </div>
     </header>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   Clock3,
@@ -23,6 +24,7 @@ import {
   hasTranslatedToolContent,
   toolHreflangLocales,
 } from "@/data/content";
+import { guides } from "@/data/guides";
 import { toolBySlug, tools, type CategoryId } from "@/data/tools";
 import { locales } from "@/i18n/routing";
 import { SITE } from "@/config/site";
@@ -71,7 +73,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     t("seo.toolDescription", { name, category }),
   );
   const path = `/tools/${tool.slug}`;
-  const canonicalLocale = hasTranslatedToolContent(locale, slug) ? locale : "en";
+  const isTranslated = hasTranslatedToolContent(locale, slug);
+  const canonicalLocale = isTranslated ? locale : "en";
 
   return {
     title: { absolute: title },
@@ -79,6 +82,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     alternates: alternatesFor(canonicalLocale, path, {
       allowedLocales: toolHreflangLocales(slug),
     }),
+    robots: {
+      index: isTranslated,
+      follow: true,
+      googleBot: { index: isTranslated, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
     openGraph: {
       title,
       description,
@@ -111,6 +119,9 @@ export default async function ToolPage({ params }: PageProps) {
   const related = tools
     .filter((item) => item.slug !== tool.slug && item.category === tool.category)
     .slice(0, 4);
+
+  const relatedGuide =
+    locale === "en" ? guides.find((guide) => guide.toolSlug === tool.slug) : undefined;
 
   const updated = new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -341,6 +352,28 @@ export default async function ToolPage({ params }: PageProps) {
               <p className="text-sm font-semibold text-brand-950">{t("home.why2Title")}</p>
               <p className="mt-1.5 text-xs leading-relaxed text-brand-900/75">{t("home.why2Text")}</p>
             </div>
+
+            {relatedGuide && (
+              <Link
+                href={`/guides/${relatedGuide.slug}`}
+                className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-brand-300 hover:shadow-sm"
+              >
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700">
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                  In-depth guide
+                </span>
+                <p className="mt-2 text-sm font-bold leading-snug text-slate-900 transition group-hover:text-brand-800">
+                  {relatedGuide.title}
+                </p>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                  {relatedGuide.excerpt}
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                  Read guide ({relatedGuide.readingMinutes} min)
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            )}
           </aside>
         </div>
 
