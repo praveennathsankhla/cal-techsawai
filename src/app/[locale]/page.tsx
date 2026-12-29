@@ -295,8 +295,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {guides.slice(0, 4).map((guide) => (
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              ...guides.filter((g) => g.category === "construction").slice(0, 3),
+              ...guides.filter((g) => g.category === "hobby").slice(0, 3),
+            ].map((guide) => (
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}

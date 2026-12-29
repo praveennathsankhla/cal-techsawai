@@ -105,7 +105,7 @@ export default async function GuidePage({ params }: PageProps) {
       "@type": "Organization",
       name: SITE.name,
       url: SITE.url,
-      logo: { "@type": "ImageObject", url: `${SITE.url}/favicon.ico` },
+      logo: { "@type": "ImageObject", url: `${SITE.url}/logo.png`, width: 512, height: 512 },
     },
   };
 

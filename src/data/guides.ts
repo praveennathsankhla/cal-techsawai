@@ -755,6 +755,557 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    slug: "cement-sand-aggregate-mix-ratio-guide",
+    title: "Cement, Sand & Aggregate Calculation for M10, M15, M20 & M25 Concrete",
+    description:
+      "Calculate exact 50 kg cement bags, sand (m³ & cu ft) and coarse aggregate per cubic metre for M10, M15, M20 and M25 concrete using the 1.54 dry volume factor.",
+    excerpt:
+      "Exact quantities of cement, sand and aggregate per cubic metre for M10, M15, M20 and M25 concrete ratios, with step-by-step worked math.",
+    category: "construction",
+    toolSlug: "concrete-volume-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 8,
+    keyTakeaways: [
+      "Multiply wet concrete volume by 1.54 to get dry loose material volume before splitting by mix ratio.",
+      "One 50 kg bag of Ordinary Portland Cement occupies about 0.0347 m³ (1.226 cu ft).",
+      "M20 (1 : 1.5 : 3) requires roughly 8 bags of cement, 0.42 m³ sand and 0.84 m³ aggregate per m³.",
+      "Excess mixing water weakens concrete sharply — keep water-cement ratio around 0.45 to 0.50 for structural slabs.",
+    ],
+    sections: [
+      {
+        heading: "Why you multiply wet volume by 1.54",
+        paragraphs: [
+          "When you add water to dry cement, sand and stone aggregate, the fine sand grains and cement paste slide into the empty air gaps between the coarse stones. As a result, 1 m³ of loose dry mix compacts down to less than 1 m³ of finished wet concrete.",
+          "Site engineers account for that shrinkage using a standard dry volume factor of 1.54. So to produce 1 m³ of finished concrete, you actually need 1.54 m³ of combined dry ingredients before mixing.",
+        ],
+      },
+      {
+        heading: "Material quantities per 1 cubic metre of concrete",
+        paragraphs: [
+          "The table below uses nominal volume ratios from Indian Standard practice (IS 456) and assumes standard 50 kg cement bags (0.0347 m³ each). Always round cement up to the nearest full bag when buying.",
+        ],
+        table: {
+          headers: ["Grade (Ratio)", "50 kg Cement Bags / m³", "Sand / m³", "Aggregate / m³", "Common Use"],
+          rows: [
+            ["M10 (1 : 3 : 6)", "4.4 bags (~220 kg)", "0.46 m³ (16.3 ft³)", "0.92 m³ (32.6 ft³)", "Lean bed / PCC blinding"],
+            ["M15 (1 : 2 : 4)", "6.3 bags (~315 kg)", "0.44 m³ (15.5 ft³)", "0.88 m³ (31.1 ft³)", "Pathways, floor leveling"],
+            ["M20 (1 : 1.5 : 3)", "8.1 bags (~405 kg)", "0.42 m³ (14.8 ft³)", "0.84 m³ (29.7 ft³)", "Slabs, beams, house footings"],
+            ["M25 (1 : 1 : 2)", "11.1 bags (~555 kg)", "0.39 m³ (13.6 ft³)", "0.77 m³ (27.2 ft³)", "Heavy columns & RCC frames"],
+          ],
+        },
+      },
+      {
+        heading: "Worked example: 1 m³ of M20 concrete (1 : 1.5 : 3)",
+        paragraphs: [
+          "First add the parts of the ratio: 1 + 1.5 + 3 = 5.5 parts. Convert 1 m³ wet concrete to dry volume: 1 × 1.54 = 1.54 m³.",
+          "Cement volume = (1 ÷ 5.5) × 1.54 = 0.28 m³. Divide by 0.0347 m³ per 50 kg bag: 0.28 ÷ 0.0347 = 8.07 bags (order 8 to 9 bags depending on site wastage).",
+          "Sand volume = (1.5 ÷ 5.5) × 1.54 = 0.42 m³ (about 14.8 cu ft). Coarse aggregate volume = (3 ÷ 5.5) × 1.54 = 0.84 m³ (about 29.7 cu ft).",
+        ],
+      },
+      {
+        heading: "Water and curing reminders",
+        paragraphs: [
+          "Use roughly 22 to 25 litres of clean water per 50 kg bag of cement for hand-mixed M20 concrete. Adding an extra bucket just to make shovelling easier reduces compressive strength significantly and causes surface dusting.",
+          "Keep finished concrete continuously damp for at least 7 days (ideally 14 days in hot, dry weather like Rajasthan summer) so the cement hydrates fully.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many 50 kg cement bags are needed for 1 m³ of M20 concrete?",
+        a: "Approximately 8 to 8.1 bags of 50 kg cement for nominal M20 (1 : 1.5 : 3) using the 1.54 dry volume factor.",
+      },
+      {
+        q: "What is the volume of one 50 kg bag of cement?",
+        a: "With a bulk density of 1,440 kg/m³, one 50 kg cement bag occupies 50 ÷ 1,440 = 0.0347 m³, which is about 1.226 cubic feet (34.7 litres).",
+      },
+      {
+        q: "Which grade should I use for a residential house roof slab?",
+        a: "M20 (1 : 1.5 : 3) is the standard minimum residential RCC grade for roof slabs in India, though structural drawings frequently specify M25 for longer spans or multi-storey frames.",
+      },
+      {
+        q: "Do these figures include wastage?",
+        a: "They cover geometric dry-to-wet compaction only. Add 3% to 5% extra for mixing pan residue, uneven formwork or site spillage.",
+      },
+    ],
+  },
+  {
+    slug: "1000-sq-ft-slab-material-calculation",
+    title: "1000 sq ft Roof Slab Material Calculation: Cement, Sand, Aggregate & Steel",
+    description:
+      "Complete material breakdown for a 1000 sq ft (92.9 m²) 5-inch RCC roof slab using M20 concrete — cement bags, sand, aggregate and steel estimate with assumptions.",
+    excerpt:
+      "How many cement bags, how much sand, coarse aggregate and steel rebar you need to budget for a 1000 sq ft residential roof slab.",
+    category: "construction",
+    toolSlug: "concrete-volume-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 7,
+    keyTakeaways: [
+      "A 1000 sq ft slab at 5 inches (125 mm) thick needs roughly 11.8 m³ (417 ft³) of wet concrete.",
+      "With M20 mix (1 : 1.5 : 3), budget roughly 95 to 100 cement bags (50 kg), 175 ft³ sand and 350 ft³ aggregate.",
+      "Preliminary residential slab steel typically runs about 80 to 100 kg per m³ (~950 to 1,180 kg total) — confirm against your structural bar bending schedule.",
+      "Always verify slab thickness, bar spacing and cover blocks with a licensed structural engineer before pouring.",
+    ],
+    sections: [
+      {
+        heading: "Step 1: Wet concrete volume for a 1000 sq ft slab",
+        paragraphs: [
+          "Standard residential RCC roof slabs are commonly 5 inches (0.417 ft / 127 mm) thick. Multiply surface area by thickness: 1,000 sq ft × 0.417 ft = 416.7 cubic feet of wet concrete.",
+          "Divide by 35.3147 to convert cubic feet to cubic metres: 416.7 ÷ 35.3147 = 11.80 m³. Note that concealed beams, sunken bathroom slabs and roof projections add extra volume beyond the flat slab.",
+        ],
+      },
+      {
+        heading: "Estimated materials summary (M20, 5-inch thickness)",
+        paragraphs: [
+          "Using the 1.54 dry volume factor and nominal M20 (1 : 1.5 : 3) proportions, here is the realistic ordering range for a 1000 sq ft flat slab before beams:",
+        ],
+        table: {
+          headers: ["Material", "Theoretical Qty", "Order With ~5% Margin"],
+          rows: [
+            ["Wet concrete (M20)", "11.80 m³ (417 ft³)", "12.4 m³ (16.2 yd³)"],
+            ["Cement (50 kg bags)", "95 bags", "100 bags"],
+            ["River / M-sand", "4.95 m³ (175 ft³)", "5.2 m³ (~184 ft³)"],
+            ["Coarse aggregate (20 mm)", "9.91 m³ (350 ft³)", "10.4 m³ (~367 ft³)"],
+            ["TMT steel (rule of thumb)", "950–1,180 kg", "Confirm via structural drawing"],
+          ],
+        },
+      },
+      {
+        heading: "What increases quantities on real houses?",
+        paragraphs: [
+          "Two items routinely push actual site orders 15% to 25% above a flat slab calculation: dropped beams (especially around 9-inch wide by 12–18 inch deep) and chajja / balcony cantilevers.",
+          "Calculate beams separately (width × depth below slab × total length) and add that volume to your flat slab number before booking ready-mix concrete or ordering cement bags.",
+        ],
+      },
+      {
+        heading: "Pre-pour site checklist",
+        paragraphs: [
+          "Before starting the pour, confirm electrical conduit pipes are tied down cleanly, concrete cover blocks (20 mm for slab, 25 mm for beams) sit underneath the rebar mesh, shuttering props are braced solidly, and you have a needle vibrator ready to prevent honeycombing.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many cement bags are required for a 1000 sq ft slab?",
+        a: "For a 5-inch thick flat M20 slab, roughly 95 bags theoretically (order 100 bags). If including concealed and dropped roof beams, typical totals land between 110 and 125 bags.",
+      },
+      {
+        q: "How much steel is needed for a 1000 sq ft roof slab?",
+        a: "Rough preliminary budgeting uses 80–100 kg of TMT steel per cubic metre of concrete, or around 950–1,180 kg for the flat slab alone. Always follow a structural engineer's bar bending schedule.",
+      },
+      {
+        q: "What thickness is better: 4.5 inch or 5 inch roof slab?",
+        a: "Most residential builders choose 5 inches (125 mm) for roof slabs because it allows clean space for electrical conduits while maintaining safe concrete cover and stiffer vibration control.",
+      },
+    ],
+  },
+  {
+    slug: "brickwork-cement-sand-mortar-calculation",
+    title: "Brickwork Calculation: Bricks, Cement & Sand per Cubic Metre & 100 sq ft",
+    description:
+      "Learn how to calculate clay bricks, cement bags and sand for 1 cubic metre, 4.5-inch partition walls and 9-inch exterior walls using 1:4 and 1:6 mortar ratios.",
+    excerpt:
+      "Exact brick count, mortar volume, cement bags and sand required for standard 190×90×90 mm modular brickwork in 4.5-inch and 9-inch walls.",
+    category: "construction",
+    toolSlug: "brick-block-wall-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 7,
+    keyTakeaways: [
+      "One cubic metre of modular brickwork (190×90×90 mm with 10 mm mortar joint) uses exactly 500 bricks.",
+      "Mortar takes up roughly 23% to 25% of wet brickwork volume — multiply by 1.33 to get dry mortar volume.",
+      "Use 1 : 4 cement-sand mortar for thin 4.5-inch (115 mm) partition walls and 1 : 6 for thicker 9-inch (230 mm) walls.",
+      "Order 5% extra bricks to allow for transport breakage and half-brick cuts around doors and windows.",
+    ],
+    sections: [
+      {
+        heading: "How 500 bricks per cubic metre is calculated",
+        paragraphs: [
+          "A standard modular Indian brick measures 190 × 90 × 90 mm. Once laid with a 10 mm mortar joint on length, width and height, its effective size becomes 200 × 100 × 100 mm (0.002 m³).",
+          "Divide 1 m³ by 0.002 m³: you get exactly 500 bricks per cubic metre. With a typical 5% breakage allowance, order 525 bricks per m³. Remember that traditional non-modular local bricks vary by city (often 230 × 115 × 75 mm), so measure one brick from your supplier first.",
+        ],
+      },
+      {
+        heading: "Mortar volume, cement & sand per 1 m³ of brickwork",
+        paragraphs: [
+          "The bricks alone occupy 500 × (0.19 × 0.09 × 0.09) = 0.7695 m³. That leaves 0.2305 m³ of wet mortar per cubic metre of wall. Using a 1.33 dry mortar factor gives 0.307 m³ of dry cement + sand mix (often rounded to 0.31 m³ with frog filling and waste).",
+        ],
+        table: {
+          headers: ["Wall & Mortar Ratio", "Dry Mortar / m³", "50 kg Cement Bags / m³", "Sand / m³"],
+          rows: [
+            ["4.5″ wall — 1 : 4 ratio", "0.31 m³", "1.78 bags (~89 kg)", "0.25 m³ (8.8 ft³)"],
+            ["9″ wall — 1 : 5 ratio", "0.31 m³", "1.49 bags (~74 kg)", "0.26 m³ (9.1 ft³)"],
+            ["9″ wall — 1 : 6 ratio", "0.31 m³", "1.27 bags (~64 kg)", "0.27 m³ (9.4 ft³)"],
+          ],
+        },
+      },
+      {
+        heading: "Quick reference per 100 sq ft wall area",
+        paragraphs: [
+          "For quick site budgeting without converting every wall into cubic metres:",
+        ],
+        table: {
+          headers: ["Wall Thickness", "Approx. Bricks / 100 sq ft", "Cement Bags / 100 sq ft", "Sand / 100 sq ft"],
+          rows: [
+            ["4.5 inch (half-brick)", "460–500 (incl. 5% waste)", "1.8–2.0 bags (1:4)", "9–10 cu ft"],
+            ["9 inch (full-brick)", "920–1,000 (incl. 5% waste)", "2.8–3.2 bags (1:6)", "18–20 cu ft"],
+          ],
+        },
+      },
+      {
+        heading: "Simple site habits that prevent wall cracks",
+        paragraphs: [
+          "Soak clay bricks in clean water before laying so dry clay does not pull hydration water out of fresh mortar. Always stagger vertical joints (never line two mortar joints straight above one another) and keep curing the wall with water for 7 days.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many bricks are in 1 cubic metre?",
+        a: "For modular 190×90×90 mm bricks with 10 mm joints, exactly 500 bricks fit in 1 cubic metre. Order about 525 to cover breakage and cuts.",
+      },
+      {
+        q: "How many cement bags are needed for 1000 bricks?",
+        a: "Roughly 2.5 to 3 bags (50 kg) using a 1 : 6 mortar mix, or around 3.5 bags using a richer 1 : 4 mix.",
+      },
+      {
+        q: "Should I subtract door and window openings?",
+        a: "Yes. Multiply each opening's width × height × wall thickness and subtract from total gross masonry volume before ordering bricks and mortar.",
+      },
+    ],
+  },
+  {
+    slug: "plastering-cement-sand-wall-putty-guide",
+    title: "Plastering Cement, Sand & Wall Putty Calculation (100 sq ft & m²)",
+    description:
+      "Calculate cement bags and sand for 12 mm internal plaster, 15 mm rough plaster and 20 mm external plaster using 1:4 and 1:6 ratios, plus white wall putty coverage.",
+    excerpt:
+      "Exact cement, sand and wall putty quantities per 100 sq ft for 12 mm, 15 mm and 20 mm wall plastering.",
+    category: "construction",
+    toolSlug: "paint-coverage-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 6,
+    keyTakeaways: [
+      "Internal smooth brick face plaster is typically 12 mm thick; rough faces and external walls use 15 mm to 20 mm.",
+      "Apply a 1.33 dry volume factor plus ~20% joint-filling/unevenness allowance when calculating plaster mortar.",
+      "For 100 sq ft of 12 mm plaster (1 : 6), budget roughly 0.9 to 1.0 bag of cement and 4.5 to 5 cu ft of screened sand.",
+      "White cement wall putty covers roughly 14 to 18 sq ft per kg for two thin coats on smooth plaster.",
+    ],
+    sections: [
+      {
+        heading: "Standard plaster thicknesses and ratios",
+        paragraphs: [
+          "Plaster thickness depends on the surface you are covering. Ceilings use a thinner coat (6–10 mm) with a stronger 1 : 4 mix so gravity does not pull wet mortar loose. Smooth inner brick faces take 12 mm (1 : 6), while uneven outer walls exposed to rain use 15–20 mm (1 : 4 or 1 : 5).",
+        ],
+        table: {
+          headers: ["Surface / Plaster Type", "Thickness", "Mix Ratio", "50 kg Cement / 100 ft²", "Sand / 100 ft²"],
+          rows: [
+            ["Interior smooth wall", "12 mm (½″)", "1 : 6", "0.9–1.0 bag", "4.8–5.3 cu ft"],
+            ["Interior rough wall", "15 mm", "1 : 5", "1.3–1.4 bags", "5.8–6.3 cu ft"],
+            ["Exterior rain-facing wall", "20 mm", "1 : 4", "2.0–2.2 bags", "7.2–7.8 cu ft"],
+            ["RCC ceiling plaster", "6–8 mm", "1 : 4", "0.7–0.9 bag", "2.6–3.2 cu ft"],
+          ],
+        },
+      },
+      {
+        heading: "How to calculate from wall area",
+        paragraphs: [
+          "Take 100 sq ft (9.29 m²) of interior wall at 12 mm (0.012 m) thickness. Wet mortar volume = 9.29 × 0.012 = 0.111 m³. Add 20% to fill recessed brick joints and unevenness: 0.111 × 1.20 = 0.134 m³. Multiply by the 1.33 dry factor: 0.134 × 1.33 = 0.178 m³ dry mortar.",
+          "With a 1 : 6 mix (7 total parts): cement volume = 0.178 ÷ 7 = 0.0254 m³ (× 1,440 kg/m³ = 36.6 kg ≈ 0.73 bag, rounded up to ~1 bag for real-world loss). Sand volume = 0.178 × (6 ÷ 7) = 0.153 m³ (≈ 5.4 cu ft).",
+        ],
+      },
+      {
+        heading: "Estimating wall putty before painting",
+        paragraphs: [
+          "After plaster cures for at least 7 to 14 days, two thin coats of white-cement wall putty create a smooth painting base and lower topcoat paint consumption. Standard coverage for two coats is 14 to 18 sq ft per kg (roughly 1.3 to 1.6 m² per kg).",
+          "For a 1,000 sq ft paintable wall area, plan for roughly 55 to 70 kg of wall putty (two 30–40 kg bags), followed by one coat of interior primer and two coats of emulsion paint.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many bags of cement are needed for 100 sq ft of 12 mm plaster?",
+        a: "About 0.9 to 1 bag of 50 kg cement with a 1 : 6 mix (including joint filling and site waste), or about 1.3 bags with a stronger 1 : 4 mix.",
+      },
+      {
+        q: "How much area does a 40 kg bag of wall putty cover?",
+        a: "A 40 kg bag of white-cement wall putty typically covers 550 to 700 sq ft in two thin coats on reasonably flat interior plaster.",
+      },
+      {
+        q: "Should I sieve sand before plastering?",
+        a: "Yes. Remove pebbles and coarse grains with a fine plastering mesh screen—coarse particles cause dragging grooves under the trowel and patchy weak spots.",
+      },
+    ],
+  },
+  {
+    slug: "rebar-steel-weight-d2-162-formula",
+    title: "Rebar Steel Weight Formula (D²/162) & Complete 8mm–25mm Weight Chart",
+    description:
+      "Understand how the civil engineering D²/162 formula works, plus a ready weight chart for 8 mm, 10 mm, 12 mm, 16 mm, 20 mm and 25 mm TMT bars per metre and 12 m rod.",
+    excerpt:
+      "Quick weight chart for 8 mm to 25 mm steel rebar per metre, per foot and per standard 12 m rod — plus why D²/162 works.",
+    category: "construction",
+    toolSlug: "rebar-weight-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 5,
+    keyTakeaways: [
+      "Unit weight in kg per metre = D² ÷ 162, where D is the bar diameter in millimetres.",
+      "Unit weight in kg per foot = D² ÷ 533.",
+      "Standard commercial TMT rebar bundles use 12 metre (≈ 39.4 ft) rods.",
+      "Allow extra linear length for lap splices (typically 40–50 × bar diameter) and crank bends.",
+    ],
+    sections: [
+      {
+        heading: "Where the D²/162 formula comes from",
+        paragraphs: [
+          "The cross-sectional area of a round steel bar of diameter D (in mm) is π × D² ÷ 4 (in mm²). Convert mm² to m² by dividing by 1,000,000, then multiply by the density of mild/TMT steel (7,850 kg/m³).",
+          "Simplifying (π ÷ 4) × 7,850 ÷ 1,000,000 gives 0.006165 × D², which is equal to D² ÷ 162.2 (universally rounded to D² ÷ 162 on construction sites).",
+        ],
+      },
+      {
+        heading: "Complete TMT rebar weight chart (standard 12 m rod)",
+        paragraphs: [
+          "Verify delivered steel weight against this nominal chart—reputable manufacturers keep rolling margin tolerances within IS 1786 limits.",
+        ],
+        table: {
+          headers: ["Bar Size", "kg / metre", "kg / foot", "Weight of 12 m Rod"],
+          rows: [
+            ["8 mm", "0.395 kg/m", "0.120 kg/ft", "4.74 kg"],
+            ["10 mm", "0.617 kg/m", "0.188 kg/ft", "7.41 kg"],
+            ["12 mm", "0.889 kg/m", "0.271 kg/ft", "10.67 kg"],
+            ["16 mm", "1.580 kg/m", "0.482 kg/ft", "18.96 kg"],
+            ["20 mm", "2.469 kg/m", "0.753 kg/ft", "29.63 kg"],
+            ["25 mm", "3.858 kg/m", "1.176 kg/ft", "46.30 kg"],
+          ],
+        },
+      },
+      {
+        heading: "Worked example: counting rods per tonne",
+        paragraphs: [
+          "To estimate how many 12 m rods of 12 mm steel come in 1 metric tonne (1,000 kg): divide 1,000 by the weight of one rod (10.67 kg) → roughly 93 to 94 rods per tonne.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the weight of one 12 mm steel rod (12 m)?",
+        a: "Using D² ÷ 162: (12 × 12 ÷ 162) × 12 = 10.67 kg per 12-metre rod.",
+      },
+      {
+        q: "How do I calculate steel weight in kg per foot?",
+        a: "Use D² ÷ 533 where D is the bar diameter in millimetres. For a 10 mm bar: 100 ÷ 533 = 0.188 kg per foot.",
+      },
+      {
+        q: "Should I check delivered steel weight by weighbridge?",
+        a: "Yes. For bulk orders, weighbridge weight cross-checked against rod count × nominal unit weight catches underweight rolling stock immediately.",
+      },
+    ],
+  },
+  {
+    slug: "stair-riser-tread-dimensions-irc-nbc-guide",
+    title: "Standard Stair Riser & Tread Dimensions: IRC (US) vs NBC (India) Code Guide",
+    description:
+      "Design safe, comfortable stairs using IRC residential limits, NBC India guidelines, Blondel's 2R+T comfort formula and the essential bottom-riser stringer adjustment.",
+    excerpt:
+      "Side-by-side comparison of residential stair riser heights, tread depths, widths and Blondel's comfort rule — plus how to avoid uneven steps.",
+    category: "construction",
+    toolSlug: "stair-stringer-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 6,
+    keyTakeaways: [
+      "Every riser in a flight must be identical — muscle memory makes even a 10 mm difference feel like a trip hazard.",
+      "US IRC caps risers at 7.75 in (197 mm) with at least 10 in (254 mm) tread depth.",
+      "India NBC residential guidance typically targets 150–190 mm risers and 250–300 mm treads.",
+      "Blondel's comfort check (2R + T) should land between 600 and 640 mm (24 to 25 inches).",
+    ],
+    sections: [
+      {
+        heading: "Residential staircase code comparison",
+        paragraphs: [
+          "Exact limits depend on your local municipal code and whether the stair serves a private home, apartment common area or commercial exit. These baseline values cover typical single-family dwellings:",
+        ],
+        table: {
+          headers: ["Dimension", "US (IRC Residential)", "India (NBC Residential)", "Comfortable Target"],
+          rows: [
+            ["Max riser height (R)", "7.75 in (197 mm)", "190 mm (7.5 in)", "170–185 mm (6.75–7.25 in)"],
+            ["Min tread / going (T)", "10.0 in (254 mm)", "250 mm (9.8 in)", "260–280 mm (10.25–11 in)"],
+            ["Min clear width", "36 in (914 mm)", "1,000 mm (39.4 in)", "1,000–1,200 mm"],
+            ["Min headroom", "80 in (2,032 mm)", "2,200 mm (86.6 in)", "2,200+ mm"],
+            ["Comfort rule (2R + T)", "24–25 in", "600–640 mm", "620–630 mm"],
+          ],
+        },
+      },
+      {
+        heading: "Worked example: 10 ft (3,000 mm) floor-to-floor height",
+        paragraphs: [
+          "Divide total finished rise by your target riser: 3,000 ÷ 175 = 17.14 → round to 17 equal risers. Actual riser height = 3,000 ÷ 17 = 176.5 mm (6.95 in).",
+          "Tread count is always one less than risers because the upper floor acts as the top step: 17 − 1 = 16 treads. At 270 mm tread depth, total horizontal run = 16 × 270 = 4,320 mm (4.32 m / 14.2 ft).",
+          "Check Blondel's comfort rule: 2(176.5) + 270 = 623 mm — right in the ideal ergonomic zone.",
+        ],
+      },
+      {
+        heading: "The #1 DIY wooden stringer mistake",
+        paragraphs: [
+          "Always measure from finished lower floor to finished upper floor (including tile or hardwood thickness). On cut 2×12 timber stringers, trim one tread-board thickness off the bottom edge of the stringer so the first step matches every other riser once treads are installed.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many steps do I need for a 10 ft floor height?",
+        a: "At a comfortable 7-inch (176 mm) riser height, a 10 ft (3,000 mm) rise needs 17 risers and 16 treads.",
+      },
+      {
+        q: "Why does a staircase have one fewer tread than risers?",
+        a: "Because the upper floor landing itself forms the top step surface.",
+      },
+      {
+        q: "What is Blondel's rule for stairs?",
+        a: "2 × Riser + Tread should equal roughly 24–25 inches (600–640 mm) to match a natural human walking stride comfortably.",
+      },
+    ],
+  },
+  {
+    slug: "epoxy-resin-pour-depth-and-mixing-ratio-guide",
+    title: "Epoxy Resin Pour Guide: Mix Ratios (1:1 vs 2:1), Depth Limits & Bubbles",
+    description:
+      "Calculate epoxy resin cleanly without sticky cures or overheating. Learn volume vs weight mixing, maximum single-pour depths and proven bubble-removal tips.",
+    excerpt:
+      "How to pick between tabletop and deep-pour epoxy, measure 1:1 vs 2:1 ratios accurately and pour crystal-clear layers without yellowing.",
+    category: "hobby",
+    toolSlug: "resin-epoxy-volume-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 6,
+    keyTakeaways: [
+      "Always match resin chemistry to pour thickness — pouring tabletop epoxy too deep causes overheating, cracking and yellowing.",
+      "Never mix a 'by volume' resin using a kitchen weight scale (Part A and Part B have different densities).",
+      "Add 5% to 10% extra resin to cover cup walls, stir sticks and thin edge absorption.",
+      "Work in a dry room held steadily at 21–24°C (70–75°F) for fewest micro-bubbles.",
+    ],
+    sections: [
+      {
+        heading: "Tabletop vs casting vs deep-pour resin",
+        paragraphs: [
+          "Resin cures through an exothermic chemical reaction that generates heat. Thicker layers trap heat faster, which is why deep river-table epoxies cure much more slowly than thin coating resins:",
+        ],
+        table: {
+          headers: ["Resin Type", "Max Single Layer", "Common Mix Ratio", "Full Cure"],
+          rows: [
+            ["Art / Tabletop coating", "3–6 mm (⅛–¼ in)", "1 : 1 by volume", "24–72 hrs"],
+            ["Casting / craft resin", "12–25 mm (½–1 in)", "2 : 1 or 3 : 1", "24–48 hrs"],
+            ["Deep-pour river table", "50 mm (2 in)", "2 : 1 or 3 : 1", "48–72 hrs (7d full)"],
+          ],
+        },
+      },
+      {
+        heading: "Worked volume example",
+        paragraphs: [
+          "For a 60 × 30 cm tray poured 5 mm (0.5 cm) deep: volume = 60 × 30 × 0.5 = 900 cm³ (900 ml). Add 10% mixing cup loss → 990 ml total.",
+          "With a 1 : 1 volume resin, mix 495 ml Part A + 495 ml Part B. Stir slowly for 3–5 minutes scraping the cup walls, transfer to a second clean cup, and stir 1 more minute before pouring.",
+        ],
+      },
+      {
+        heading: "Avoiding sticky uncured patches",
+        paragraphs: [
+          "Soft or tacky epoxy almost always traces back to inaccurate ratio measuring, unmixed resin clinging to the cup corners, cold room temperatures below 18°C (65°F), or high ambient humidity.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Can I measure a 1:1 volume epoxy by weight?",
+        a: "No — resin and hardener densities differ, so equal weights give the wrong chemical ratio and can leave the surface permanently sticky. Always follow the bottle label.",
+      },
+      {
+        q: "Why did my deep epoxy pour smoke or crack?",
+        a: "You exceeded the maximum single-layer thickness for that formula, triggering runaway exothermic heat. Pour thicker molds in multiple thin layers or switch to a deep-pour epoxy.",
+      },
+      {
+        q: "How do I pop surface bubbles safely?",
+        a: "Pass a heat gun or small propane torch lightly 15–20 cm above the wet surface while keeping it constantly moving. Never dwell in one spot.",
+      },
+    ],
+  },
+  {
+    slug: "3d-printing-filament-cost-and-length-guide",
+    title: "3D Printing Filament Guide: Metres per 1 kg Spool & True Print Cost Formula",
+    description:
+      "Calculate how many metres are in a 1 kg PLA, PETG, ABS or TPU spool, estimate electricity and failure overhead, and price customer 3D prints accurately.",
+    excerpt:
+      "Density and length chart for 1 kg 1.75 mm spools (PLA, PETG, ABS, TPU), plus a practical pricing formula for hobbyists and print shops.",
+    category: "hobby",
+    toolSlug: "3d-printing-filament-calculator",
+    authorSlug: "praveen-nath",
+    reviewerSlug: "swati-sain",
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    readingMinutes: 5,
+    keyTakeaways: [
+      "Filament length depends on material density — a 1 kg spool of lighter ABS holds ~50–60 m more filament than PLA.",
+      "True print cost includes filament, electricity, failure/purge buffer (~10–15%), wear and labor.",
+      "Weigh leftover spools and subtract the empty spool weight (often 180–250 g) before starting long overnight prints.",
+    ],
+    sections: [
+      {
+        heading: "Approximate length per 1 kg spool (1.75 mm filament)",
+        paragraphs: [
+          "Slicers estimate grams reliably, while remaining spool length varies with polymer density. Use these approximate values for quick checks:",
+        ],
+        table: {
+          headers: ["Material", "Density (g/cm³)", "Approx. Length / 1 kg (1.75 mm)", "Typical Bed Temp"],
+          rows: [
+            ["PLA", "1.24", "~335 m", "55–65°C"],
+            ["PETG", "1.27", "~327 m", "70–85°C"],
+            ["ABS", "1.04", "~399 m", "95–110°C"],
+            ["ASA", "1.07", "~388 m", "95–110°C"],
+            ["TPU (95A)", "1.21", "~343 m", "40–60°C"],
+          ],
+        },
+      },
+      {
+        heading: "Worked cost example (150 g PLA part, 5-hour print)",
+        paragraphs: [
+          "Assume a 1 kg PLA spool costs $20 (or ₹1,200). Material cost = 0.15 × $20 = $3.00 (₹180). Average printer draw (~0.12 kW) × 5 hours = 0.6 kWh (roughly $0.10 or ₹5).",
+          "Add a 15% failure/purge/support margin on direct cost ($3.10 × 1.15 ≈ $3.57). For commercial orders, add machine depreciation (e.g., $0.30–$0.60/hr), post-processing labor and profit margin on top.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How many metres are in a 1 kg spool of 1.75 mm PLA?",
+        a: "Approximately 330 to 335 metres at a density of 1.24 g/cm³.",
+      },
+      {
+        q: "Why do my print cost estimates always come out too low?",
+        a: "Most beginners forget failed prints, multicolor purge towers, nozzle/belt wear, electricity and the time spent removing supports and packing orders.",
+      },
+      {
+        q: "How do I know if a partial spool can finish my print?",
+        a: "Weigh the spool on a digital kitchen scale, subtract the empty spool weight (commonly 180–250 g), and keep at least a 20 g safety buffer above your slicer estimate.",
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => guides.find((guide) => guide.slug === slug);

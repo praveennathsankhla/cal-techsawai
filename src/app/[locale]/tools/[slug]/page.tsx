@@ -120,8 +120,8 @@ export default async function ToolPage({ params }: PageProps) {
     .filter((item) => item.slug !== tool.slug && item.category === tool.category)
     .slice(0, 4);
 
-  const relatedGuide =
-    locale === "en" ? guides.find((guide) => guide.toolSlug === tool.slug) : undefined;
+  const relatedGuides =
+    locale === "en" ? guides.filter((guide) => guide.toolSlug === tool.slug) : [];
 
   const updated = new Intl.DateTimeFormat(locale, {
     day: "numeric",
@@ -353,26 +353,31 @@ export default async function ToolPage({ params }: PageProps) {
               <p className="mt-1.5 text-xs leading-relaxed text-brand-900/75">{t("home.why2Text")}</p>
             </div>
 
-            {relatedGuide && (
-              <Link
-                href={`/guides/${relatedGuide.slug}`}
-                className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-brand-300 hover:shadow-sm"
-              >
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700">
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  In-depth guide
-                </span>
-                <p className="mt-2 text-sm font-bold leading-snug text-slate-900 transition group-hover:text-brand-800">
-                  {relatedGuide.title}
-                </p>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
-                  {relatedGuide.excerpt}
-                </p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
-                  Read guide ({relatedGuide.readingMinutes} min)
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </Link>
+            {relatedGuides.length > 0 && (
+              <div className="space-y-3">
+                {relatedGuides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/guides/${guide.slug}`}
+                    className="group block rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-brand-300 hover:shadow-sm"
+                  >
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700">
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      In-depth guide
+                    </span>
+                    <p className="mt-2 text-sm font-bold leading-snug text-slate-900 transition group-hover:text-brand-800">
+                      {guide.title}
+                    </p>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
+                      {guide.excerpt}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-brand-700">
+                      Read guide ({guide.readingMinutes} min)
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             )}
           </aside>
         </div>
