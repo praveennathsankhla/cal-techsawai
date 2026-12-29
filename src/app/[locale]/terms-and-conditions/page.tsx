@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE } from "@/config/site";
 import { locales } from "@/i18n/routing";
-import { alternatesFor, socialImages } from "@/lib/seo";
+import { alternatesFor, robotsFor, socialImages } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: { absolute: title },
     description,
-    alternates: alternatesFor(locale, "/terms-and-conditions"),
+    alternates: alternatesFor(locale, "/terms-and-conditions", { allowedLocales: ["en"], canonicalLocale: "en" }),
+    robots: robotsFor(locale === "en"),
     openGraph: {
       title,
       description,

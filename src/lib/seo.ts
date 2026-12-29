@@ -1,5 +1,24 @@
 import { locales } from "@/i18n/routing";
 import { SITE } from "@/config/site";
+import { localizedContent } from "@/data/content/localized";
+
+/**
+ * Locales that have reviewed localized tool prose and are safe to index on
+ * hub/directory pages and publish in hreflang + sitemap.xml.
+ */
+export const CONTENT_LOCALES: readonly string[] = ["en", ...Object.keys(localizedContent)];
+
+export function isContentLocale(locale: string): boolean {
+  return CONTENT_LOCALES.includes(locale);
+}
+
+export function robotsFor(index: boolean) {
+  return {
+    index,
+    follow: true,
+    googleBot: { index, follow: true, "max-image-preview": "large" as const, "max-snippet": -1 },
+  };
+}
 
 export const socialImages = {
   openGraph: [{ url: SITE.ogImage, width: 1200, height: 630, alt: SITE.name }],

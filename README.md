@@ -44,7 +44,7 @@ Copy `.env.example` to `.env.local` for local use, or add the same keys to your 
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical origin used by metadata, `sitemap.xml` and `robots.txt`. Defaults to `https://techsawai.com`. **Set it before building** and omit the trailing slash. |
 | `RESEND_API_KEY` | Optional | If set, contact submissions are emailed through [Resend](https://resend.com). Without it, messages are only saved locally. |
 | `CONTACT_FROM_EMAIL` | Optional | Verified Resend sender, e.g. `TechSawai <hello@techsawai.com>`. Defaults to the Resend onboarding address. |
-| `CONTACT_TO_EMAIL` | Optional | Inbox that receives contact messages. Defaults to `pnath6745@gmail.com`. |
+| `CONTACT_TO_EMAIL` | Optional | Inbox that receives contact messages. Defaults to `contact@techsawai.com`. |
 
 Contact submissions are validated server-side, rate-limited in memory (5 per IP per 10 minutes) and appended to `.data/contact-messages.jsonl`. That directory is git-ignored; on serverless platforms the filesystem is ephemeral, so configure `RESEND_API_KEY` in production if you need durable delivery.
 

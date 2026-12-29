@@ -22,7 +22,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { categoryIds, popularTools, tools, toolsByCategory } from "@/data/tools";
 import { guides } from "@/data/guides";
 import { SITE } from "@/config/site";
-import { alternatesFor, socialImages } from "@/lib/seo";
+import { alternatesFor, CONTENT_LOCALES, isContentLocale, robotsFor, socialImages } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -33,14 +33,19 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "seo" });
   const title = t("homeTitle");
   const description = t("homeDescription");
+  const canonicalLocale = isContentLocale(locale) ? locale : "en";
   return {
     title: { absolute: title },
     description,
-    alternates: alternatesFor(locale),
+    alternates: alternatesFor(locale, "", {
+      allowedLocales: CONTENT_LOCALES,
+      canonicalLocale,
+    }),
+    robots: robotsFor(isContentLocale(locale)),
     openGraph: {
       title,
       description,
-      url: `${SITE.url}/${locale}`,
+      url: `${SITE.url}/${canonicalLocale}`,
       siteName: SITE.name,
       locale,
       type: "website",

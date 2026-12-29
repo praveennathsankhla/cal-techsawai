@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { categoryIds, tools, toolsByCategory } from "@/data/tools";
 import { locales } from "@/i18n/routing";
 import { SITE } from "@/config/site";
-import { alternatesFor, socialImages } from "@/lib/seo";
+import { alternatesFor, CONTENT_LOCALES, isContentLocale, robotsFor, socialImages } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ locale: string }> };
 
@@ -22,14 +22,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = t("toolsTitle");
   const description = t("toolsDescription");
 
+  const canonicalLocale = isContentLocale(locale) ? locale : "en";
   return {
     title: { absolute: title },
     description,
-    alternates: alternatesFor(locale, "/tools"),
+    alternates: alternatesFor(locale, "/tools", {
+      allowedLocales: CONTENT_LOCALES,
+      canonicalLocale,
+    }),
+    robots: robotsFor(isContentLocale(locale)),
     openGraph: {
       title,
       description,
-      url: `${SITE.url}/${locale}/tools`,
+      url: `${SITE.url}/${canonicalLocale}/tools`,
       siteName: SITE.name,
       locale,
       type: "website",

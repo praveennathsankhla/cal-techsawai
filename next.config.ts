@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   experimental: {
     globalNotFound: true,
   },
+  async redirects() {
+    return [
+      { source: "/call-bhabhi.html", destination: "/en", permanent: true },
+      { source: "/index.html", destination: "/en", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

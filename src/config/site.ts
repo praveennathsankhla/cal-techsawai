@@ -7,7 +7,7 @@ export const SITE = {
   adsensePublisherId: "ca-pub-3227655110945117",
   description:
     "31 free, accurate calculators for construction, hobbies and everyday conversions. Check the maths, see the formula and get instant estimates in 18 languages.",
-  email: "pnath6745@gmail.com",
+  email: "contact@techsawai.com",
   phone: "+91 8440095260",
   phoneHref: "+918440095260",
   telegram: "https://t.me/Mediportal247",

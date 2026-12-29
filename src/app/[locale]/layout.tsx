@@ -10,7 +10,7 @@ import { Footer } from "@/components/Footer";
 import { GtmLoader } from "@/components/GtmLoader";
 import { IpLanguageBanner } from "@/components/IpLanguageBanner";
 import { SITE } from "@/config/site";
-import { alternatesFor, socialImages } from "@/lib/seo";
+import { alternatesFor, CONTENT_LOCALES, isContentLocale, robotsFor, socialImages } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import "../globals.css";
 
@@ -43,13 +43,16 @@ export async function generateMetadata({
     other: {
       "google-adsense-account": SITE.adsensePublisherId,
     },
-    alternates: alternatesFor(locale),
+    alternates: alternatesFor(locale, "", {
+      allowedLocales: CONTENT_LOCALES,
+      canonicalLocale: isContentLocale(locale) ? locale : "en",
+    }),
     openGraph: {
       type: "website",
       siteName: SITE.name,
       title: t("defaultTitle"),
       description: t("defaultDescription"),
-      url: `${SITE.url}/${locale}`,
+      url: `${SITE.url}/${isContentLocale(locale) ? locale : "en"}`,
       locale,
       images: socialImages.openGraph,
     },
@@ -59,11 +62,7 @@ export async function generateMetadata({
       description: t("defaultDescription"),
       images: socialImages.twitter,
     },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-    },
+    robots: robotsFor(isContentLocale(locale)),
   };
 }
 

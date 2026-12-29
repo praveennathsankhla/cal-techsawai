@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { categoryIds, toolsByCategory, type CategoryId } from "@/data/tools";
 import { locales } from "@/i18n/routing";
 import { SITE } from "@/config/site";
-import { alternatesFor, socialImages } from "@/lib/seo";
+import { alternatesFor, CONTENT_LOCALES, isContentLocale, robotsFor, socialImages } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ locale: string; category: string }> };
 
@@ -30,10 +30,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = t("seo.categoryTitle", { category: categoryName });
   const description = t("seo.categoryDescription", { category: categoryName });
 
+  const canonicalLocale = isContentLocale(locale) ? locale : "en";
   return {
     title: { absolute: title },
     description,
-    alternates: alternatesFor(locale, `/category/${category}`),
+    alternates: alternatesFor(locale, `/category/${category}`, {
+      allowedLocales: CONTENT_LOCALES,
+      canonicalLocale,
+    }),
+    robots: robotsFor(isContentLocale(locale)),
     openGraph: {
       title,
       description,
