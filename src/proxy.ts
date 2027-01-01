@@ -2,6 +2,8 @@ import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { locales, routing, type Locale } from "./i18n/routing";
 import { categoryIds, toolBySlug } from "./data/tools";
+import { guideBySlug } from "./data/guides";
+import { authorBySlug } from "./data/authors";
 import { LEGACY_GONE, LEGACY_REDIRECTS, normalizeLegacyPath } from "./lib/legacy-urls";
 
 const intlMiddleware = createMiddleware(routing);
@@ -9,10 +11,33 @@ const intlMiddleware = createMiddleware(routing);
 const isCategory = (value: string) => (categoryIds as string[]).includes(value);
 
 /**
- * Unknown tool slugs and categories must 404 before the dynamic page starts
- * streaming, otherwise the first request can return a 200 soft 404. Rewriting
- * to the catch-all route lets the localized not-found UI render with a real
- * 404 status while the browser keeps the original URL.
+ * Guides and author profiles are published in English only. Redirecting
+ * non-English requests before rendering avoids Next.js 16/OpenNext returning
+ * HTTP 500 when those page components call notFound() for locale !== "en".
+ */
+function englishOnlyRedirect(pathname: string): string | null {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.length < 2 || parts.length > 3) return null;
+
+  const [locale, section, value] = parts;
+  if (locale === "en" || !locales.includes(locale as Locale)) return null;
+  if (section !== "guides" && section !== "authors") return null;
+
+  if (!value) return `/en/${section}`;
+
+  const exists =
+    (section === "guides" && Boolean(guideBySlug(value))) ||
+    (section === "authors" && Boolean(authorBySlug(value)));
+
+  return exists ? `/en/${section}/${value}` : null;
+}
+
+/**
+ * Unknown tool, category, guide and author slugs must 404 before the dynamic
+ * page starts streaming, otherwise the first request can return a 200 soft 404
+ * or a 500 on Cloudflare Workers. Rewriting to the catch-all route lets the
+ * localized not-found UI render with a real 404 status while the browser keeps
+ * the original URL.
  */
 function missingDetailPath(pathname: string): string | null {
   const parts = pathname.split("/").filter(Boolean);
@@ -23,7 +48,9 @@ function missingDetailPath(pathname: string): string | null {
 
   const missing =
     (section === "tools" && !toolBySlug(value)) ||
-    (section === "category" && !isCategory(value));
+    (section === "category" && !isCategory(value)) ||
+    (section === "guides" && !guideBySlug(value)) ||
+    (section === "authors" && !authorBySlug(value));
 
   return missing ? `/${locale}/__not-found` : null;
 }
@@ -120,6 +147,13 @@ export function proxy(request: NextRequest) {
   if (!locales.includes(firstSegment as Locale)) {
     const url = request.nextUrl.clone();
     url.pathname = `/${preferredLocale(request)}${pathname === "/" ? "" : pathname}`;
+    return withCountryCookie(NextResponse.redirect(url, 301), country);
+  }
+
+  const enRedirect = englishOnlyRedirect(pathname);
+  if (enRedirect) {
+    const url = request.nextUrl.clone();
+    url.pathname = enRedirect;
     return withCountryCookie(NextResponse.redirect(url, 301), country);
   }
 

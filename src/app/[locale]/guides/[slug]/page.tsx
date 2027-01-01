@@ -33,15 +33,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guide = guideBySlug(slug);
   if (!guide) return {};
   const author = authorBySlug(guide.authorSlug);
+  const seoTitle = guide.metaTitle ?? guide.title;
 
   return {
-    title: guide.title,
+    title: seoTitle,
     description: guide.description,
     authors: author ? [{ name: author.name }] : undefined,
     alternates: alternatesFor("en", `/guides/${guide.slug}`, { allowedLocales: ["en"] }),
     openGraph: {
       type: "article",
-      title: guide.title,
+      title: seoTitle,
       description: guide.description,
       url: `${SITE.url}/en/guides/${guide.slug}`,
       siteName: SITE.name,
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: "summary_large_image",
-      title: guide.title,
+      title: seoTitle,
       description: guide.description,
       images: socialImages.twitter,
     },

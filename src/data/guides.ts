@@ -8,6 +8,7 @@ export type GuideSection = {
 export type Guide = {
   slug: string;
   title: string;
+  metaTitle?: string;
   description: string;
   excerpt: string;
   category: "construction" | "hobby";
@@ -135,6 +136,7 @@ export const guides: Guide[] = [
   {
     slug: "how-to-calculate-tiles-for-a-room",
     title: "How to Calculate Tiles for a Room (With Waste and Boxes)",
+    metaTitle: "How to Calculate Tiles for a Room",
     description:
       "Measure a floor or wall, subtract openings, allow for cuts and breakage, and convert the tile count into boxes with a clear worked example.",
     excerpt:
@@ -758,6 +760,7 @@ export const guides: Guide[] = [
   {
     slug: "cement-sand-aggregate-mix-ratio-guide",
     title: "Cement, Sand & Aggregate Calculation for M10, M15, M20 & M25 Concrete",
+    metaTitle: "Cement, Sand & Aggregate Ratios (M10–M25)",
     description:
       "Calculate exact 50 kg cement bags, sand (m³ & cu ft) and coarse aggregate per cubic metre for M10, M15, M20 and M25 concrete using the 1.54 dry volume factor.",
     excerpt:
@@ -836,6 +839,7 @@ export const guides: Guide[] = [
   {
     slug: "1000-sq-ft-slab-material-calculation",
     title: "1000 sq ft Roof Slab Material Calculation: Cement, Sand, Aggregate & Steel",
+    metaTitle: "1000 sq ft Slab Material Calculation",
     description:
       "Complete material breakdown for a 1000 sq ft (92.9 m²) 5-inch RCC roof slab using M20 concrete — cement bags, sand, aggregate and steel estimate with assumptions.",
     excerpt:
@@ -909,6 +913,7 @@ export const guides: Guide[] = [
   {
     slug: "brickwork-cement-sand-mortar-calculation",
     title: "Brickwork Calculation: Bricks, Cement & Sand per Cubic Metre & 100 sq ft",
+    metaTitle: "Brickwork Cement & Sand Calculator Guide",
     description:
       "Learn how to calculate clay bricks, cement bags and sand for 1 cubic metre, 4.5-inch partition walls and 9-inch exterior walls using 1:4 and 1:6 mortar ratios.",
     excerpt:
@@ -986,6 +991,7 @@ export const guides: Guide[] = [
   {
     slug: "plastering-cement-sand-wall-putty-guide",
     title: "Plastering Cement, Sand & Wall Putty Calculation (100 sq ft & m²)",
+    metaTitle: "Plaster & Wall Putty Calculation Guide",
     description:
       "Calculate cement bags and sand for 12 mm internal plaster, 15 mm rough plaster and 20 mm external plaster using 1:4 and 1:6 ratios, plus white wall putty coverage.",
     excerpt:
@@ -1052,6 +1058,7 @@ export const guides: Guide[] = [
   {
     slug: "rebar-steel-weight-d2-162-formula",
     title: "Rebar Steel Weight Formula (D²/162) & Complete 8mm–25mm Weight Chart",
+    metaTitle: "Rebar Weight Formula (D²/162) & Chart",
     description:
       "Understand how the civil engineering D²/162 formula works, plus a ready weight chart for 8 mm, 10 mm, 12 mm, 16 mm, 20 mm and 25 mm TMT bars per metre and 12 m rod.",
     excerpt:
@@ -1119,6 +1126,7 @@ export const guides: Guide[] = [
   {
     slug: "stair-riser-tread-dimensions-irc-nbc-guide",
     title: "Standard Stair Riser & Tread Dimensions: IRC (US) vs NBC (India) Code Guide",
+    metaTitle: "Stair Riser & Tread Code (IRC vs NBC)",
     description:
       "Design safe, comfortable stairs using IRC residential limits, NBC India guidelines, Blondel's 2R+T comfort formula and the essential bottom-riser stringer adjustment.",
     excerpt:
@@ -1186,6 +1194,7 @@ export const guides: Guide[] = [
   {
     slug: "epoxy-resin-pour-depth-and-mixing-ratio-guide",
     title: "Epoxy Resin Pour Guide: Mix Ratios (1:1 vs 2:1), Depth Limits & Bubbles",
+    metaTitle: "Epoxy Resin Ratios & Pour Depth Guide",
     description:
       "Calculate epoxy resin cleanly without sticky cures or overheating. Learn volume vs weight mixing, maximum single-pour depths and proven bubble-removal tips.",
     excerpt:
@@ -1250,6 +1259,7 @@ export const guides: Guide[] = [
   {
     slug: "3d-printing-filament-cost-and-length-guide",
     title: "3D Printing Filament Guide: Metres per 1 kg Spool & True Print Cost Formula",
+    metaTitle: "3D Print Filament Length & Cost Guide",
     description:
       "Calculate how many metres are in a 1 kg PLA, PETG, ABS or TPU spool, estimate electricity and failure overhead, and price customer 3D prints accurately.",
     excerpt:
